@@ -913,11 +913,11 @@ fn serialize_human_readable<S: serde::Serializer>(
             serializer.collect_seq(l.iter().map(JsonSchemaValueRef))
         }
         LoroValue::List(l) => serializer.collect_seq(l.iter()),
-        LoroValue::Map(m) if json_schema => {
-            serializer.collect_map(
-                crate::sorted_entries(m.iter()).into_iter().map(|(k, v)| (k, JsonSchemaValueRef(v))),
-            )
-        }
+        LoroValue::Map(m) if json_schema => serializer.collect_map(
+            crate::sorted_entries(m.iter())
+                .into_iter()
+                .map(|(k, v)| (k, JsonSchemaValueRef(v))),
+        ),
         LoroValue::Map(m) => serializer.collect_map(crate::sorted_entries(m.iter())),
         LoroValue::Container(id) => {
             serializer.serialize_str(&format!("{LORO_CONTAINER_ID_PREFIX}{id}"))

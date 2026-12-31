@@ -1,7 +1,7 @@
-# curvyo fork of Loro 1.21.3
+# curvyo fork of Loro 1.21.4
 
-Base: `loro-dev/loro` at `b26d3e9b` (release of the Rust crates v1.21.3).
-Branch `curvyo-1.21.3`, tags `curvyo-1.21.3-order.<n>`.
+Base: `loro-dev/loro` at `92e10ecd` (release of the Rust crates v1.21.4).
+Branch `curvyo-1.21.4`, tags `curvyo-1.21.4-order.<n>` (1.21.3: branch `curvyo-1.21.3`).
 
 Why: Loro writes several tables in the iteration order of a hash table. That order depends on
 the target (wasm32 or 64-bit, and the hasher's seed), so the same history exported in a browser
@@ -19,7 +19,7 @@ What changes:
   targets, so a compressed block over about 64 KB differed between wasm32 and native.
   `loro-kv-store` depends on this copy by path.
 
-What does not change: the formats. Files and updates written by upstream 1.21.3 load here and
+What does not change: the formats. Files and updates written by upstream 1.21.4 load here and
 the other way round, with equal value and version; only the order of entries on the wire and
 the choice of LZ4 matches differ.
 
