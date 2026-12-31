@@ -20,7 +20,8 @@ loro-common = { path = "../loro-common", version = "1.21.2" }
 bytes = { workspace = true }
 rustc-hash = { workspace = true }
 once_cell = { workspace = true }
-lz4_flex = { version = "0.11", default-features = false, features = [
+# curvyo fork: the copy in this repository, whose compressed bytes do not depend on the pointer width.
+lz4_flex = { path = "../../lz4_flex", version = "0.11", default-features = false, features = [
     "safe-encode",
     "safe-decode",
 ] }
@@ -29,7 +30,7 @@ ensure-cov = { workspace = true }
 tracing = { workspace = true }
 
 [dev-dependencies]
-lz4_flex = { version = "0.11", features = ["frame"] }
+lz4_flex = { path = "../../lz4_flex", version = "0.11", features = ["frame"] }
 rand = "0.8.5"
 ctor = "0.2"
 dev-utils = { path = "../dev-utils" }
