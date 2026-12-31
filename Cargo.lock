@@ -1873,7 +1873,7 @@ dependencies = [
  "ensure-cov",
  "fxhash",
  "loro-common 0.16.12",
- "lz4_flex",
+ "lz4_flex 0.11.5",
  "once_cell",
  "quick_cache",
  "tracing",
@@ -1888,7 +1888,7 @@ dependencies = [
  "bytes",
  "ensure-cov",
  "loro-common 1.8.1",
- "lz4_flex",
+ "lz4_flex 0.11.5",
  "once_cell",
  "quick_cache",
  "rustc-hash",
@@ -1905,7 +1905,7 @@ dependencies = [
  "dev-utils",
  "ensure-cov",
  "loro-common 1.21.2",
- "lz4_flex",
+ "lz4_flex 0.11.6",
  "once_cell",
  "quick_cache",
  "rand 0.8.5",
@@ -2026,6 +2026,13 @@ name = "lz4_flex"
 version = "0.11.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "08ab2867e3eeeca90e844d1940eab391c9dc5228783db2ed999acbc0a9ed375a"
+dependencies = [
+ "twox-hash 2.1.2",
+]
+
+[[package]]
+name = "lz4_flex"
+version = "0.11.6"
 dependencies = [
  "twox-hash 2.1.2",
 ]
