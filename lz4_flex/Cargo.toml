@@ -1,0 +1,26 @@
+# curvyo fork: lz4_flex 0.11.6 as published on crates.io, with one change in
+# `src/block/hashtable.rs` (see ../FORK.md). Tests, benches and dev-dependencies are not copied.
+[package]
+authors = ["Pascal Seitz <pascal.seitz@gmail.com>", "Arthur Silva <arthurprs@gmail.com>", "ticki <Ticki@users.noreply.github.com>"]
+description = "Fastest LZ4 implementation in Rust, no unsafe by default."
+edition = "2021"
+name = "lz4_flex"
+repository = "https://github.com/pseitz/lz4_flex"
+readme = "README.md"
+license = "MIT"
+version = "0.11.6"
+rust-version = "1.81"
+publish = false
+
+[features]
+default = ["std", "safe-encode", "safe-decode", "frame", "checked-decode"]
+safe-decode = []
+safe-encode = []
+checked-decode = [] # Adds important checks while decoding. Only remove on trusted input!
+frame = ["std", "dep:twox-hash"]
+std = []
+# use nightly compiler features
+nightly = []
+
+[dependencies]
+twox-hash = { version = "2.0.0", default-features = false, features = ["xxhash32"], optional = true }

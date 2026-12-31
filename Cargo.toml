@@ -16,6 +16,8 @@ members = [
     "crates/generic-btree",
     "crates/json-float-consumer",
 ]
+# curvyo fork: a patched copy of lz4_flex 0.11.6, see FORK.md.
+exclude = ["lz4_flex"]
 resolver = "2"
 
 # Use the in-tree fork of generic-btree (loro-dev maintains it). This redirects
